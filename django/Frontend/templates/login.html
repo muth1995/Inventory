@@ -1,0 +1,146 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+</head>
+
+<style>
+
+body{
+    background-image: url("{% static 'assets/images/login.jpg' %}");
+    background-size: cover;       
+    background-repeat: no-repeat; 
+    background-attachment: fixed;
+    /* background: linear-gradient(135deg, purple-pink, purple-pink); */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f8f9fa;
+}
+
+/* Body Styling */
+/* body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0d6efd, #6610f2);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+} */
+
+/* Container Card */
+/* .container {
+    background: rgba(33, 37, 41, 0.95);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0px 6px 18px rgba(0,0,0,0.5);
+    max-width: 450px;
+    width: 100%;
+} */
+
+.container {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(253, 253, 253, 0.993);
+    width: 400px;
+    height: 500px;
+    
+    
+}
+
+.row{
+
+    justify-content: center;
+    
+}
+/* Title */
+h2 {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: #ffc107; /* golden */
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+}
+
+/* Labels */
+.form-label {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 30px;
+    color: #eae9e6; /* golden yellow */
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+}
+
+/* Inputs */
+.form-control {
+    border-radius: 8px;
+    border: none;
+    padding: 12px;
+    transition: all 0.3s ease-in-out;
+    box-sizing: border-box;
+}
+
+.form-control:focus {
+    outline: none;
+    box-shadow: 0px 0px 8px #0d6efd;
+    background-color: #495057;
+    color: #fff;
+}
+
+/* Error */
+.text-danger {
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+/* Button */
+.btn-primary {
+    width: 100%;
+    font-weight: bold;
+    border-radius: 30px;
+    padding: 12px;
+    background: linear-gradient(90deg, #0dcaf0, #0d6efd);
+    border: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(90deg, #0d6efd, #6610f2);
+    transform: scale(1.05);
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.4);
+}
+
+
+</style>
+<body>
+    <div class="container mt-5">
+        <div class="row ">
+            <div class="col-lg-6">
+                <h2 class="mb-4">Login Page</h2>
+                <form action="" method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="exampleInputEmail1" class="form-label text-dark ">Username</label>
+                        <input type="text" class="form-control bg-secondary text-light" name="username"  id="exampleInputEmail1" aria-describedby="emailHelp">
+                    </div>
+                    <div class="mb-3">
+                        <label for="exampleInputPassword1" class="form-label text-dark">Password</label>
+                        <input type="password" class="form-control bg-secondary text-light" name="password" id="exampleInputPassword1">
+                    </div>
+                    <p class="text-danger fw-bold">{{error}}</p>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+             </div>
+        </div>
+    </div>
+</body>
+</html>

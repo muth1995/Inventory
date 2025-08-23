@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+
+/* Background */
+body {
+    background: linear-gradient(135deg, #6f42c1, #d63384); /* purple-pink gradient */
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+/* Page Title */
+h1 {
+    color: #212529;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Outer Container */
+.container-1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+}
+
+/* Form Container */
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Form Fields */
+form input, 
+form select, 
+form textarea {
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 16px;
+    margin-bottom: 15px;
+    border: 1px solid #ced4da;
+    width: 100%;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+form input:focus, 
+form select:focus, 
+form textarea:focus {
+    outline: none;
+    border-color: #6f42c1;
+    box-shadow: 0px 0px 6px rgba(111, 66, 193, 0.5);
+}
+
+/* Buttons */
+.btn {
+    font-weight: 600;
+    padding: 10px 20px;
+    margin: 5px;
+    transition: all 0.3s ease-in-out;
+    border-radius: 30px; /* rounded-pill effect */
+}
+
+.btn-outline-success.bg-dark {
+    color: #fff;
+    border: 2px solid #198754;
+}
+
+.btn-outline-success.bg-dark:hover {
+    background: #198754;
+    border-color: #198754;
+    transform: scale(1.05);
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+}
+    
+</style>
+<body>
+    <h1 class=" text-center text-light fs-3 fw-bold m-3">Products Addiing page</h1>
+    
+ <div class="container-1">
+
+    <div class="container">
+        <form action="" method="POST" class="fw-bold" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{product_form}}
+        <br><br>
+        <input type="submit" value="Add Product" class="btn btn-outline-success rounded-pill bg-dark">
+        <!-- <a href="/inventory/products/">
+        <button class="btn btn-outline-success rounded-pill bg-dark">Back</button>
+    </a> -->
+    </form>
+    </div>
+</div>    
+{% endblock %}
+</body>
+    

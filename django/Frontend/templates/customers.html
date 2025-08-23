@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    body{
+    background-image: url("{% static 'assets/images/whiteblue.jpg' %}");
+    background-size: cover;       
+    background-repeat: no-repeat; 
+    background-attachment: fixed; 
+}
+
+h1 {
+    font-weight: bold;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+}
+
+
+.container {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead {
+    background-color: #0d6efd; /* Bootstrap primary color */
+    color: white;
+    text-align: center;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(13, 110, 253, 0.15);
+    transition: 0.3s;
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 6px 14px;
+    transition: 0.3s ease-in-out;
+}
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    transform: scale(1.05);
+}
+
+.btn-danger:hover {
+    background-color: #bb2d3b;
+    transform: scale(1.05);
+}
+
+.float-end .btn {
+    font-size: 15px;
+    padding: 8px 16px;
+}
+</style>
+<h1 class="text-center mb-4 m-2">Customer List page</h1>
+
+    <div class="container">
+        <a href="/orders/add/customers/">
+        <button class="btn btn-success">+ Add Customer</button>
+        </a>
+    </div>
+    
+    <div class="container">
+        <!-- <img src="{% static 'assets/images/tiger.jpg' %}" alt="highwayimage"> -->
+        <table class="table ">
+        <thead>
+            <tr>
+                <th>Customer Name</th>
+                <th>Customer Since</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for customer in customer_list %}
+            <tr>
+                <td>{{customer.customer_name}}</td>
+                <td>{{customer.customer_since}}</td>
+                <td>
+                     <a href="{% url 'customer_update' customer.id %}">
+                        <button class="btn btn-primary ">Update</button>
+                     </a>   
+                </td>
+                <td>
+                    <a href="{% url 'customer_delete' customer.id %}">
+                    <button class="btn btn-danger">Delete</button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        </table>
+        <!-- <p class="white-text">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Recusandae repellendus ea natus amet quidem pariatur voluptatum 
+            odit! Earum iure, velit consectetur excepturi sunt, modi quidem blanditiis aspernatur culpa, consequuntur recusandae.</p> -->
+    </div>
+    
+{% endblock %}

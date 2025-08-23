@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+
+body{
+    background-image: url("{% static 'assets/images/whiteblue.jpg' %}");
+    background-size: cover;       
+    background-repeat: no-repeat; 
+    background-attachment: fixed; 
+}
+
+/* Page Heading */
+h1 {
+    font-weight: bold;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+}
+
+/* Main Container */
+.container {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Table */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.table thead {
+    background-color: #198754; /* Bootstrap green */
+    color: white;
+    font-size: 16px;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(25, 135, 84, 0.15);
+    transition: 0.3s;
+}
+
+/* Highlight numeric values */
+.table td:nth-child(6),
+.table td:nth-child(7),
+.table td:nth-child(8) {
+    font-weight: bold;
+    color: #0d6efd; /* Blue highlight */
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 6px 14px;
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    transform: scale(1.05);
+}
+
+.btn-danger:hover {
+    background-color: #bb2d3b;
+    transform: scale(1.05);
+}
+
+/* Add Order Button */
+.float-end .btn {
+    font-size: 15px;
+    padding: 8px 16px;
+}
+
+
+</style>
+<h1 class="text-center text-dark fs-3 m-2">Orders List</h1>
+<div class="container">
+<a href="/orders/add/orders/">
+    <button class="btn btn-success"> + Add New Order</button>
+</a>
+</div>
+
+<div class="container">
+<table class="table">
+    <thead>
+        <tr>
+            <th>Customer</th>
+            <th>Product</th>
+            <th>Order Number</th>
+            <th>Date</th>
+            <th>Quantity</th>
+            <th>Amount</th>
+            <th>Gst Amount</th>
+            <th>Bill Amount</th>
+            <th>Update</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in all_orders %}
+        <tr>
+            <td>{{order.customer_reference}}</td>
+            <td>{{order.product_reference}}</td>
+            <td>{{order.order_number}}</td>
+            <td>{{order.order_date}}</td>
+            <td>{{order.quantity}}</td>
+            <td>{{order.amount}}</td>
+            <td>{{order.gst_amount}}</td>
+            <td>{{order.bill_amount}}</td>
+            <td>
+                <a href="{% url 'order_update' order.id %}">
+                    <button class="btn btn-primary">Update</button>
+                </a>
+            </td>
+            <td>
+                <a href="{% url 'order_delete' order.id %}">
+                    <button class="btn btn-danger">Delete</button>
+                </a>
+            </td>
+        </tr>   
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    
+body{
+    background-image: url("{% static 'assets/images/whiteblue.jpg' %}");
+    background-size: cover;       
+    background-repeat: no-repeat; 
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #212529; 
+}
+
+h1 {
+    color: #0d6efd; /* Bootstrap primary blue */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    font-weight: bold;
+}
+
+.btn-secondary {
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 8px 16px;
+    transition: all 0.3s ease;
+}
+.btn-secondary:hover {
+    background-color: #5c636a;
+    transform: scale(1.05);
+}
+
+form {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 600px;
+    margin: 20px auto;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+form input, form select, form textarea {
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 16px;
+    margin-bottom: 15px;
+    border: 1px solid #ced4da;
+    width: 100%;
+    display: block;
+}
+
+form input:focus, form select:focus, form textarea:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0px 0px 6px rgba(13, 110, 253, 0.5);
+    transition: 0.3s;
+}
+
+.btn-primary {
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 10px 20px;
+    transition: all 0.3s ease-in-out;
+}
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    transform: scale(1.05);
+}
+</style>
+    
+    <h1 class="text-center fs-3 m-4 fw-bold">Customers Add page</h1>
+
+    <div>
+        <div class="container">
+            <a href="/orders/all/customers/">
+                <button class="btn btn-secondary ">Back</button>
+                <br><br>
+            </a>
+        </div>
+
+        <div class="container">
+            <form action="" method="POST" class="fs-5 fw-bold">
+                {% csrf_token %}
+                {{customer_form}}
+                <input type="submit" value="Update Customer" class="btn btn-primary ">
+            </form>
+        </div>
+    </div>
+{% endblock %}
+
